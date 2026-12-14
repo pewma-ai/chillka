@@ -7,7 +7,8 @@
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-if [ -z "$(git diff --cached --name-only -- content temas chillka.yml)" ]; then
+# ¿El commit toca algo que cambie el libro generado?
+if [ -z "$(git diff --cached --name-only -- content temas chillka.yml package.json)" ]; then
   exit 0
 fi
 
