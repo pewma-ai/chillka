@@ -20,7 +20,7 @@ node bin/chillka.mjs build ../libro-de-ejemplo
 
 ## Versiones
 
-Chillka usa [versionado semántico](https://semver.org/lang/es/) (`MAYOR.MENOR.PARCHE`). La versión vive en `package.json` y cada versión publicada es una etiqueta de Git `vX.Y.Z`. Los libros fijan esa etiqueta en su `package.json` (`github:pewma-ai/chillka#v0.1.0`), así que **una etiqueta publicada no se mueve ni se borra**: una corrección es siempre una versión nueva. La única excepción es la 0.1.0 mientras nadie dependa de ella: se mantiene en el código actual en vez de abrir la 0.2.0.
+Chillka usa [versionado semántico](https://semver.org/lang/es/) (`MAYOR.MENOR.PARCHE`). La versión vive en `package.json` y cada versión publicada es una etiqueta de Git `vX.Y.Z`. Los libros fijan esa etiqueta en su `package.json` (`github:pewma-ai/chillka#v0.1.0`), así que **una etiqueta publicada no se mueve ni se borra**: una corrección es siempre una versión nueva.
 
 | Cambio | Sube | Ejemplo |
 | --- | --- | --- |
