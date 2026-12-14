@@ -91,6 +91,7 @@ El libro es un sitio **estático**: el compilador embebe el texto completo en `i
 | `plantilla/` | Lo que crea `chillka init`. |
 | `docs/` | Documentación. |
 | `test/` | Prueba de humo: crea un libro y lo compila. |
+| `DEVEL.md` | Guía para desarrollar chillka y publicar versiones. |
 
 > [!warning] Dependencias externas en el navegador
 > El lector carga [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT) desde jsDelivr y la tipografía del tema desde Google Fonts. Sin conexión, el libro se lee igual, pero en modo texto y sin animación de hojas. Los textos de la interfaz (botones, ayuda) están en español.
@@ -106,6 +107,8 @@ El libro es un sitio **estático**: el compilador embebe el texto completo en `i
 ```bash
 npm test     # crea un libro en una carpeta temporal y lo compila (EPUB y web; PDF si hay uv)
 ```
+
+Versionado y publicación de versiones: [DEVEL.md](DEVEL.md).
 
 ## Licencia
 
