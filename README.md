@@ -24,7 +24,7 @@ npm run build
 
 Abre `mi-libro/docs/index.html` en el navegador (doble clic; no hace falta servidor). Para cambiar el contenido, edita `content/libro.md` y vuelve a ejecutar `npm run build`.
 
-Para ver el resultado en un libro completo: [libro de ejemplo](https://github.com/jpgil/libro-de-ejemplo).
+Para ver el resultado en un libro completo: [1000 versos por Roberto](https://github.com/jpgil/1000-versos-por-roberto) ([leer en línea](https://jpgil.github.io/1000-versos-por-roberto/)).
 
 ## Guías
 
