@@ -71,13 +71,16 @@ Al publicar una versión nueva conviene actualizar la propiedad `fecha` del manu
 
 ## Hook de pre-commit
 
-`chillka init` deja `.githooks/pre-commit`, que ejecuta `npm run build` y agrega `docs/` al commit cuando este toca `content/`, `temas/` o `chillka.yml`. Así lo publicado nunca queda desfasado del manuscrito. Se activa una vez por equipo, porque Git no instala los hooks por sí solo:
+Un hook de Git que regenera `docs/` en cada commit evita publicar un libro desfasado del manuscrito. `chillka init` lo deja en `.githooks/pre-commit`; en un libro que ya existe, **cópialo** desde [`plantilla/.githooks/pre-commit`](../plantilla/.githooks/pre-commit) a la misma ruta de tu repositorio. Ejecuta `npm run build` y agrega `docs/` al commit cuando este toca `content/`, `temas/`, `chillka.yml` o `package.json`. Se activa una vez por equipo, porque Git no instala los hooks por sí solo:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-Si la compilación falla, el commit se detiene y muestra el error. Para saltarlo en un commit puntual: `git commit --no-verify`.
+- **Solo corre si hace falta:** un commit que no toca esas rutas (por ejemplo, solo el README) no compila nada.
+- **Si la compilación falla, el commit se detiene** y muestra el error (manuscrito con problemas, falta `npm install`, `uv` sin instalar). Para saltarlo en un commit puntual: `git commit --no-verify`.
+- **Compila el directorio de trabajo**, no solo lo preparado con `git add`: conviene commitear los cambios del libro completos.
+- **Es reproducible:** las fechas del EPUB y del PDF salen de la propiedad `fecha` del manuscrito, no de la hora actual. Compilar dos veces sin cambios da archivos idénticos, así que el hook no ensucia los commits.
 
 ## Alternativa con GitHub Actions
 
