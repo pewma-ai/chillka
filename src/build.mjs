@@ -318,13 +318,13 @@ export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
   }));
 
   const props = resultado.props;
-  // «salida»: dirSalida que se publica (por defecto «docs», la que GitHub Pages puede servir).
+  // «salida»: carpeta que se publica (por defecto «docs», la que GitHub Pages puede servir).
   // Todo lo generado vive ahí dentro: el libro, robots.txt, sitemap.xml y una copia del lector.
   salida = (config.salida || props.salida || 'docs').replace(/^\.?\/+|\/+$/g, '') || '.';
   const dirSalida = resolve(raiz, salida);
   mkdirSync(dirSalida, { recursive: true });
   writeFileSync(join(dirSalida, 'index.html'), pagina(resultado));
-  // GitHub Pages busca .nojekyll dentro de la dirSalida publicada: sin él ejecuta Jekyll sobre el libro.
+  // GitHub Pages busca .nojekyll dentro de la carpeta publicada: sin él ejecuta Jekyll sobre el libro.
   writeFileSync(join(dirSalida, '.nojekyll'), '');
 
   // Copia del lector y de los temas: la carpeta publicada debe bastarse sola.
@@ -335,7 +335,7 @@ export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
   for (const f of ['LICENSE', 'NOTICE']) cpSync(join(PAQUETE, f), join(destino, f));
   const temaElegido = join(destino, 'themes', `${props.tema || 'libro-antiguo'}.css`);
   if (!existsSync(temaElegido)) {
-    // Tema propio del libro: dirSalida «temas/» junto al manuscrito.
+    // Tema propio del libro: carpeta «temas/» junto al manuscrito.
     const propio = join(raiz, 'temas', `${props.tema}.css`);
     if (props.tema && existsSync(propio)) cpSync(propio, temaElegido);
     else throw new Error(`No existe el tema «${props.tema}». Temas incluidos: libro-antiguo. Uno propio va en temas/${props.tema}.css`);
