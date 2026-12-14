@@ -123,6 +123,7 @@ jobs:
 | `docs/` cambia sin haber tocado el libro | El build debe ser reproducible; revisa que `fecha` esté en el manuscrito. |
 | El commit se detiene en el hook | La compilación falló: lee el error. Para saltarlo una vez, `git commit --no-verify`. |
 | El hook no corre | No está activado en este equipo: `git config core.hooksPath .githooks`. |
+| `chillka: command not found` o `npm run build` no encuentra chillka | Faltan las dependencias del libro: ejecuta `npm install`. |
 | «No se pudo generar el PDF» o «el QR» | Falta `uv` (`brew install uv`) o compila con `npm run build:rapido`. |
 | El libro se ve sin hojas que se doblan | No hay conexión: la animación se carga desde un CDN. El texto se lee igual. |
 | Pages no aparece en un repositorio privado | Requiere un plan de pago de GitHub; con una cuenta gratuita, el repositorio debe ser público. |
