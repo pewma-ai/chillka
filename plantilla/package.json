@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "chillka build",
-    "build:rapido": "chillka build --sin-pdf"
+    "build:rapido": "chillka build --no-pdf"
   },
   "devDependencies": {
     "chillka": "github:pewma-ai/chillka#v{{version}}"

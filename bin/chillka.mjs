@@ -31,9 +31,9 @@ try {
     const { destino, archivos } = init({ carpeta });
     console.log(`Libro creado en ${destino}\n${archivos.map((a) => `  ${a}`).join('\n')}\n\nSiguiente:\n  cd ${carpeta}\n  npm install\n  npm run build`);
   } else if (orden === 'build') {
-    const raras = banderas.filter((b) => !['--no-pdf', '--sin-pdf'].includes(b));
+    const raras = banderas.filter((b) => !['--no-pdf'].includes(b));
     if (raras.length) throw new Error(`Opción desconocida: ${raras.join(' ')}\n\n${AYUDA}`);
-    build({ carpeta, sinPdf: banderas.includes('--no-pdf') || banderas.includes('--sin-pdf') });
+    build({ carpeta, sinPdf: banderas.includes('--no-pdf') });
   } else {
     throw new Error(`Orden desconocida: ${orden}\n\n${AYUDA}`);
   }
