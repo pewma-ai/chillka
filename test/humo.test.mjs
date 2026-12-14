@@ -26,7 +26,7 @@ test('init y build generan el libro web y el EPUB', () => {
     assert.ok(!html.includes('Los callouts como este'), 'los callouts no deben publicarse');
     assert.ok(existsSync(join(libro, 'docs', 'chillka', 'reader.js')));
     assert.ok(existsSync(join(libro, 'docs', 'mi-libro.epub')));
-    assert.equal(r.recuento.length, 4);
+    assert.equal(r.indice.length, 4);
     if (hayUv) assert.ok(existsSync(join(libro, 'docs', 'mi-libro.pdf')));
   } finally {
     rmSync(dir, { recursive: true, force: true });

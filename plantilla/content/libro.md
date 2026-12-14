@@ -15,8 +15,6 @@ descripcion: Libro de ejemplo hecho con chillka. Cámbiale el texto y vuelve a c
 prosa:
   - INTRODUCCIÓN
   - III - RELATO
-fuera_de_recuento:
-  - INTRODUCCIÓN
 ---
 # Este título de nivel 1 no se publica
 
@@ -40,8 +38,8 @@ forman una estrofa que nunca se parte
 entre dos hojas del libro.
 
 Una línea en blanco separa las estrofas,
-y cada verso se cuenta en el recuento
-de versos que muestra `chillka revisar`.
+y cada verso va en su propia línea,
+como se ve en la hoja.
 
 ### Segundo poema
 

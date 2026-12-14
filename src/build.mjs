@@ -5,7 +5,7 @@
  * Es el núcleo de chillka. Se usa desde la CLI (`chillka build`) o como biblioteca:
  *
  *     import { build } from 'chillka';
- *     build({ carpeta: '.', soloRevisar: false, sinPdf: false });
+ *     build({ carpeta: '.', sinPdf: false });
  *
  * Sin dependencias de Node. Las reglas de escritura del manuscrito están en
  * docs/escribir-el-manuscrito.md; aquí solo se transforman en HTML.
@@ -126,17 +126,14 @@ function compilar(texto) {
   const enLista = (clave, titulo) => (props[clave] || []).some((t) => norm(t) === norm(titulo));
   const caps = partirCapitulos(limpiarParaLibro(cuerpo)).filter((c) => !enLista('omitir', c.titulo));
 
-  const recuento = [];
   const indice = [];
   const html = [];
   let id = 0;
 
   caps.forEach((cap, n) => {
     const prosa = enLista('prosa', cap.titulo);
-    const cuenta = !enLista('fuera_de_recuento', cap.titulo);
     const tipo = prosa ? 'prosa' : 'verso';
     const capId = 'cap-' + (n + 1);
-    let versos = 0, lineasProsa = 0;
 
     const rom = cap.titulo.match(RE.romano);
     const numero = rom ? rom[1] : '';
@@ -177,22 +174,19 @@ function compilar(texto) {
       if (prosa && !todoCursiva) {
         // Párrafo de prosa: las líneas cortadas a mano se unen.
         html.push(`<p class="parrafo${primero ? ' primero' : ''}" data-tipo="prosa">${enLinea(lineas.join(' ').replace(/\s+/g, ' '))}</p>`);
-        lineasProsa += lineas.length;
       } else {
         const vs = lineas.map((l) => {
           const t = l.trim();
           const esEtiqueta = RE.etiqueta.test(t);
-          if (!esEtiqueta && !/^\d+$/.test(t)) prosa ? lineasProsa++ : versos++;
           return `<span class="verso${esEtiqueta ? ' etiqueta' : ''}">${enLinea(t)}</span>`;
         });
         html.push(`<div class="estrofa" data-tipo="${tipo}">${vs.join('')}</div>`);
       }
       primero = false;
     }
-    recuento.push({ titulo: cap.titulo, versos, lineasProsa, cuenta });
   });
 
-  return { props, indice, cuerpoHtml: html.join('\n'), recuento };
+  return { props, indice, cuerpoHtml: html.join('\n') };
 }
 
 // ---------------------------------------------------------------------------
@@ -300,52 +294,39 @@ ${bloqueDescargas(descargas, props, qr)}
 
 // ---------------------------------------------------------------------------
 
-export function build({ carpeta = process.cwd(), soloRevisar = false, sinPdf = false } = {}) {
-const raiz = resolve(carpeta);
-const rutaConfig = join(raiz, 'chillka.yml');
-const config = existsSync(rutaConfig) ? leerPropiedades(`---\n${readFileSync(rutaConfig, 'utf8')}\n---\n`).props : {};
-const fuente = resolve(raiz, config.libro || 'content/libro.md');
-if (!existsSync(fuente)) throw new Error(`No encuentro el manuscrito: ${fuente}\n¿Estás en la carpeta del libro? (se crea una con «chillka init»)`);
-let salida = '';
-const resultado = compilar(readFileSync(fuente, 'utf8'));
-const artefactos = (Array.isArray(config.artefactos) && config.artefactos.length ? config.artefactos : ['web']).map((a) => a.toLowerCase());
-const nombre = config.nombre || nombreArchivo(resultado.props.titulo || 'libro');
-resultado.qr = artefactos.includes('qr') && Boolean(resultado.props.url);
-if (artefactos.includes('qr') && !resultado.props.url) console.warn('Aviso: «qr» está activado pero falta «url» en libro.md; no se genera el QR.');
-resultado.descargas = artefactos.filter((a) => FORMATOS[a]).map((a) => ({
-  formato: a, etiqueta: FORMATOS[a].etiqueta, archivo: `${nombre}.${FORMATOS[a].extension}`,
-}));
+export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
+  const raiz = resolve(carpeta);
+  const rutaConfig = join(raiz, 'chillka.yml');
+  const config = existsSync(rutaConfig) ? leerPropiedades(`---\n${readFileSync(rutaConfig, 'utf8')}\n---\n`).props : {};
+  const fuente = resolve(raiz, config.libro || 'content/libro.md');
+  if (!existsSync(fuente)) throw new Error(`No encuentro el manuscrito: ${fuente}\n¿Estás en la carpeta del libro? (se crea una con «chillka init»)`);
+  let salida = '';
+  const resultado = compilar(readFileSync(fuente, 'utf8'));
+  const artefactos = (Array.isArray(config.artefactos) && config.artefactos.length ? config.artefactos : ['web']).map((a) => a.toLowerCase());
+  const nombre = config.nombre || nombreArchivo(resultado.props.titulo || 'libro');
+  resultado.qr = artefactos.includes('qr') && Boolean(resultado.props.url);
+  if (artefactos.includes('qr') && !resultado.props.url) console.warn('Aviso: «qr» está activado pero falta «url» en libro.md; no se genera el QR.');
+  resultado.descargas = artefactos.filter((a) => FORMATOS[a]).map((a) => ({
+    formato: a, etiqueta: FORMATOS[a].etiqueta, archivo: `${nombre}.${FORMATOS[a].extension}`,
+  }));
 
-let poemas = 0, cuentos = 0;
-console.log('Recuento por capítulo (versos · líneas de prosa):');
-for (const r of resultado.recuento) {
-  const marca = r.cuenta ? ' ' : '·';
-  console.log(`  ${marca} ${r.titulo.padEnd(38)} ${String(r.versos).padStart(4)} · ${String(r.lineasProsa).padStart(3)}`);
-  if (r.cuenta) { poemas += r.versos; cuentos += r.lineasProsa; }
-}
-const total = poemas + cuentos;
-const meta = Number(config.meta) || 0;   // «meta» en chillka.yml: versos que se quieren alcanzar (opcional)
-console.log(`  (· = fuera del recuento)`);
-console.log(`Total: ${poemas} versos en poemas + ${cuentos} líneas en prosa = ${total}${meta ? ` (faltan ${Math.max(0, meta - total)} para ${meta})` : ''}.`);
-
-if (!soloRevisar) {
   const props = resultado.props;
-  // «salida»: carpeta que se publica (por defecto «docs», la que GitHub Pages puede servir).
+  // «salida»: dirSalida que se publica (por defecto «docs», la que GitHub Pages puede servir).
   // Todo lo generado vive ahí dentro: el libro, robots.txt, sitemap.xml y una copia del lector.
   salida = (config.salida || props.salida || 'docs').replace(/^\.?\/+|\/+$/g, '') || '.';
-  const carpeta = resolve(raiz, salida);
-  mkdirSync(carpeta, { recursive: true });
-  writeFileSync(join(carpeta, 'index.html'), pagina(resultado));
-  // GitHub Pages busca .nojekyll dentro de la carpeta publicada: sin él ejecuta Jekyll sobre el libro.
-  writeFileSync(join(carpeta, '.nojekyll'), '');
+  const dirSalida = resolve(raiz, salida);
+  mkdirSync(dirSalida, { recursive: true });
+  writeFileSync(join(dirSalida, 'index.html'), pagina(resultado));
+  // GitHub Pages busca .nojekyll dentro de la dirSalida publicada: sin él ejecuta Jekyll sobre el libro.
+  writeFileSync(join(dirSalida, '.nojekyll'), '');
 
-  // Copia del lector y de los temas: la carpeta publicada debe bastarse sola.
-  const destino = join(carpeta, rutaLib);
+  // Copia del lector y de los temas: la dirSalida publicada debe bastarse sola.
+  const destino = join(dirSalida, rutaLib);
   rmSync(destino, { recursive: true, force: true });
   cpSync(join(PAQUETE, 'web'), destino, { recursive: true, filter: (o) => !o.endsWith('.DS_Store') });
   const temaElegido = join(destino, 'themes', `${props.tema || 'libro-antiguo'}.css`);
   if (!existsSync(temaElegido)) {
-    // Tema propio del libro: carpeta «temas/» junto al manuscrito.
+    // Tema propio del libro: dirSalida «temas/» junto al manuscrito.
     const propio = join(raiz, 'temas', `${props.tema}.css`);
     if (props.tema && existsSync(propio)) cpSync(propio, temaElegido);
     else throw new Error(`No existe el tema «${props.tema}». Temas incluidos: libro-antiguo. Uno propio va en temas/${props.tema}.css`);
@@ -353,8 +334,8 @@ if (!soloRevisar) {
 
   // «url» es la dirección pública del libro; al servirse desde la raíz del sitio, es también la del sitemap.
   const url = props.url;
-  writeFileSync(join(carpeta, 'robots.txt'), `User-agent: *\nAllow: /\n${url ? `Sitemap: ${url}sitemap.xml\n` : ''}`);
-  if (url) writeFileSync(join(carpeta, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc></url>\n</urlset>\n`);
+  writeFileSync(join(dirSalida, 'robots.txt'), `User-agent: *\nAllow: /\n${url ? `Sitemap: ${url}sitemap.xml\n` : ''}`);
+  if (url) writeFileSync(join(dirSalida, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc></url>\n</urlset>\n`);
   console.log(`Escrito ${join(salida, 'index.html')} · ${resultado.indice.length} capítulos.`);
 
   if (resultado.qr) {
@@ -366,10 +347,10 @@ if (!soloRevisar) {
     }
   }
   if (artefactos.includes('epub')) {
-    const rutaQr = join(carpeta, 'qr.png');
+    const rutaQr = join(dirSalida, 'qr.png');
     const qrPng = resultado.qr && existsSync(rutaQr) ? readFileSync(rutaQr) : null;
     const epub = crearEpub(resultado, { nombre, url: props.url, qrPng });
-    writeFileSync(join(carpeta, `${nombre}.epub`), epub);
+    writeFileSync(join(dirSalida, `${nombre}.epub`), epub);
     console.log(`Escrito ${join(salida, `${nombre}.epub`)} · ${(epub.length / 1024).toFixed(0)} KB`);
   }
   if (artefactos.includes('pdf')) {
@@ -385,6 +366,5 @@ if (!soloRevisar) {
       }
     }
   }
-}
   return { salida, ...resultado };
 }

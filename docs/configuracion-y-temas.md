@@ -9,7 +9,6 @@ Vive en la raíz del libro y decide **qué se genera y dónde**. Los datos del l
 | `libro` | Ruta del manuscrito. | `content/libro.md` |
 | `salida` | Carpeta publicada; todo lo generado va dentro. | `docs` |
 | `nombre` | Base del nombre de los archivos descargables (`nombre.pdf`, `nombre.epub`). | El título del libro, sin tildes ni espacios |
-| `meta` | Cantidad de versos que se quiere alcanzar; el recuento muestra cuántos faltan. | Sin meta |
 | `artefactos` | Lista de lo que se genera: `web` (siempre), `epub`, `pdf`, `qr`. | Solo `web` |
 
 El `qr` requiere la propiedad `url` en el manuscrito. La última página del libro enlaza a los PDF y EPUB activados, muestra el QR y firma «Generado con chillka».
@@ -30,7 +29,7 @@ import { build, init } from 'chillka';
 
 init({ carpeta: 'mi-libro' });                                     // crea un libro nuevo
 const r = build({ carpeta: 'mi-libro', sinPdf: true });           // compila
-console.log(r.salida, r.recuento);                                 // carpeta publicada y recuento por capítulo
+console.log(r.salida, r.indice);                                   // carpeta publicada y capítulos del libro
 ```
 
-`build` escribe los archivos, imprime el recuento y lanza un error con un mensaje claro si falta el manuscrito o el tema.
+`build` escribe los archivos, lanza un error con un mensaje claro si falta el manuscrito o el tema.

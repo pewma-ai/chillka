@@ -11,9 +11,6 @@ salida: docs
 # Base del nombre de los archivos descargables (nombre.pdf, nombre.epub).
 nombre: {{nombre}}
 
-# Meta de versos (opcional). Si la defines, el recuento muestra cuántos faltan.
-# meta: 1000
-
 # Artefactos a generar. «web» siempre se genera (el EPUB, el PDF y el QR salen de él).
 #   web   Libro web con visor, SEO, robots.txt y sitemap.xml  → docs/index.html
 #   epub  Libro electrónico para Kindle y otros lectores       → docs/<nombre>.epub

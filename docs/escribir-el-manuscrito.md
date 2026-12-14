@@ -15,7 +15,6 @@ Van al inicio del archivo, entre dos líneas `---`. Es un subconjunto de YAML: `
 | `titular`, `anio`, `licencia`, `licencia_url` | Autoría y licencia. Se muestran en la última página («© 2026 Titular. Obra bajo licencia …») y en los metadatos. `anio` es opcional (por defecto, el año actual). |
 | `prosa` | Capítulos escritos en prosa: se justifican y las líneas se unen en párrafos. |
 | `omitir` | Capítulos que no se publican (por ejemplo, un índice de trabajo del autor). |
-| `fuera_de_recuento` | Capítulos que no cuentan para el recuento de versos (introducción, agradecimientos). |
 
 Los nombres de las listas deben coincidir con el título del capítulo, sin importar mayúsculas.
 
@@ -34,10 +33,6 @@ Los nombres de las listas deben coincidir con el título del capítulo, sin impo
 | `*cursiva*`, `**negrita**`, `[texto](https://…)` | Énfasis y enlaces dentro del texto. |
 
 Se ignoran al publicar: los callouts de Obsidian (`> [!note] …`), los comentarios `%% … %%` y los títulos de nivel 1. Sirven para dejar notas de trabajo en el manuscrito.
-
-## Recuento de versos
-
-`chillka revisar` muestra los versos por capítulo. Se cuentan los versos y las líneas de los cuentos, no los títulos, las marcas numeradas ni las aclaraciones entre paréntesis. Si `chillka.yml` define `meta`, también indica cuántos faltan.
 
 ## Lectura y papel
 

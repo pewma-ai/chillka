@@ -58,7 +58,6 @@ Sin `uv`, `chillka build --no-pdf` genera el libro web y el EPUB; el QR se omite
 chillka init [carpeta]       # crea un libro nuevo con un manuscrito de ejemplo
 chillka build [carpeta]      # genera lo que pida chillka.yml
 chillka build --no-pdf       # igual, sin regenerar el PDF (más rápido)
-chillka revisar [carpeta]    # solo el recuento de versos; no escribe nada
 ```
 
 ## Un libro por repositorio
@@ -76,7 +75,7 @@ Cada libro vive en **su propio repositorio**, y `chillka` es una dependencia suy
 import { build, init } from 'chillka';
 
 init({ carpeta: 'mi-libro' });
-build({ carpeta: 'mi-libro', sinPdf: false, soloRevisar: false });
+build({ carpeta: 'mi-libro', sinPdf: false });
 ```
 
 ## Cómo funciona
