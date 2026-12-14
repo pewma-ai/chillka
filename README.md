@@ -126,7 +126,7 @@ Versionado y publicación de versiones: [DEVEL.md](DEVEL.md).
 
 ## Autoría
 
-Autor: Juan Pablo Gil. El código fue generado con la asistencia de Claude Opus 5.5 (Anthropic).
+Autor: Juan Pablo Gil. El código fue generado con la asistencia de Claude Sonnet 5.5 (Anthropic).
 
 ## Licencia
 
