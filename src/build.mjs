@@ -374,7 +374,7 @@ if (!soloRevisar) {
   }
   if (artefactos.includes('pdf')) {
     if (sinPdf) {
-      console.log('PDF omitido (--sin-pdf).');
+      console.log('PDF omitido (--no-pdf).');
     } else {
       // El PDF lo arma un script de Python (proyecto uv) a partir del HTML recién escrito.
       const r = spawnSync('uv', ['run', '--quiet', '--python', '>=3.11', join(PAQUETE, 'src', 'pdf.py'), '--entrada', join(salida, 'index.html'),

@@ -34,14 +34,14 @@ Abre `mi-libro/docs/index.html` en el navegador (doble clic; no hace falta servi
 | [Node.js](https://nodejs.org) 20 o superior | Libro web y EPUB (no hay otras dependencias de Node) | Instalador oficial |
 | [uv](https://docs.astral.sh/uv/) | PDF y QR. Descarga solo Python 3.11 o superior y las bibliotecas (`fpdf2`, `pyphen`, `segno`) | `brew install uv` |
 
-Sin `uv`, `chillka build --sin-pdf` genera el libro web y el EPUB; el PDF y el QR se omiten con un aviso.
+Sin `uv`, `chillka build --no-pdf` genera el libro web y el EPUB; el PDF y el QR se omiten con un aviso.
 
 ## Comandos
 
 ```bash
 chillka init [carpeta]       # crea un libro nuevo con un manuscrito de ejemplo
 chillka build [carpeta]      # genera lo que pida chillka.yml
-chillka build --sin-pdf      # igual, sin regenerar el PDF (más rápido)
+chillka build --no-pdf      # igual, sin regenerar el PDF (más rápido)
 chillka revisar [carpeta]    # solo el recuento de versos; no escribe nada
 ```
 

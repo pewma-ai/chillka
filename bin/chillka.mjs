@@ -12,7 +12,7 @@ const AYUDA = `chillka ${version} · genera libros interactivos desde un manuscr
 Uso:
   chillka init [carpeta]            crea un libro nuevo (con un manuscrito de ejemplo)
   chillka build [carpeta]           genera lo que pida chillka.yml: web, EPUB, PDF y QR
-  chillka build --sin-pdf           igual, sin regenerar el PDF (más rápido)
+  chillka build --no-pdf            igual, sin regenerar el PDF (más rápido)
   chillka revisar [carpeta]         solo el recuento de versos; no escribe nada
   chillka --version | --help
 
@@ -32,9 +32,9 @@ try {
     const { destino, archivos } = init({ carpeta });
     console.log(`Libro creado en ${destino}\n${archivos.map((a) => `  ${a}`).join('\n')}\n\nSiguiente:\n  cd ${carpeta}\n  npm install\n  npm run build`);
   } else if (orden === 'build' || orden === 'revisar') {
-    const raras = banderas.filter((b) => !['--sin-pdf', '--revisar'].includes(b));
+    const raras = banderas.filter((b) => !['--no-pdf', '--sin-pdf', '--revisar'].includes(b));
     if (raras.length) throw new Error(`Opción desconocida: ${raras.join(' ')}\n\n${AYUDA}`);
-    build({ carpeta, soloRevisar: orden === 'revisar' || banderas.includes('--revisar'), sinPdf: banderas.includes('--sin-pdf') });
+    build({ carpeta, soloRevisar: orden === 'revisar' || banderas.includes('--revisar'), sinPdf: banderas.includes('--no-pdf') || banderas.includes('--sin-pdf') });
   } else {
     throw new Error(`Orden desconocida: ${orden}\n\n${AYUDA}`);
   }
