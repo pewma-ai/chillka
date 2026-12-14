@@ -11,7 +11,7 @@ Generador de **libros interactivos** a partir de un manuscrito en Markdown. De u
 
 Pensado para poesía, sonetos, cuecas, diálogos y cuentos, pero sirve para cualquier texto corto. Nació para un libro homenaje de poesía criolla.
 
-**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Como biblioteca de JavaScript](#como-biblioteca-de-javascript) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Licencia](#licencia)
+**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Como biblioteca de JavaScript](#como-biblioteca-de-javascript) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Autoría](#autoría) · [Licencia](#licencia)
 
 ## Inicio rápido
 
@@ -123,6 +123,10 @@ npm test     # crea un libro en una carpeta temporal y lo compila (EPUB y web; P
 ```
 
 Versionado y publicación de versiones: [DEVEL.md](DEVEL.md).
+
+## Autoría
+
+Autor: Juan Pablo Gil. El código fue generado con la asistencia de Claude Opus 5.5 (Anthropic).
 
 ## Licencia
 
