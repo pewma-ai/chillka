@@ -2,10 +2,7 @@
 /*
  * Compilador del libro: content/libro.md  →  docs/index.html (+ EPUB, PDF y QR)
  *
- * Es el núcleo de chillka. Se usa desde la CLI (`chillka build`) o como biblioteca:
- *
- *     import { build } from 'chillka';
- *     build({ carpeta: '.', sinPdf: false });
+ * Es el núcleo de chillka; lo invoca la CLI (`chillka build`, ver bin/chillka.mjs).
  *
  * Sin dependencias de Node. Las reglas de escritura del manuscrito están en
  * docs/escribir-el-manuscrito.md; aquí solo se transforman en HTML.

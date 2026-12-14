@@ -21,15 +21,3 @@ El aspecto vive en un archivo CSS que se carga después de `book.css` (que solo 
 - **Propio:** crea `temas/<nombre>.css` en la carpeta del libro y pon `tema: <nombre>` en el front matter. Conviene partir de una copia de [`web/themes/libro-antiguo.css`](../web/themes/libro-antiguo.css) y cambiar sus variables (`--papel`, `--tinta`, `--serif`, `--sombra`…) y los adornos.
 
 El PDF y el EPUB usan su propia composición tipográfica y no leen el tema.
-
-## Como biblioteca de JavaScript
-
-```js
-import { build, init } from 'chillka';
-
-init({ carpeta: 'mi-libro' });                                     // crea un libro nuevo
-const r = build({ carpeta: 'mi-libro', sinPdf: true });           // compila
-console.log(r.salida, r.indice);                                   // carpeta publicada y capítulos del libro
-```
-
-`build` escribe los archivos, lanza un error con un mensaje claro si falta el manuscrito o el tema.

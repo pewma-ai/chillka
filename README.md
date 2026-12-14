@@ -11,7 +11,7 @@ Generador de **libros interactivos** a partir de un manuscrito en Markdown. De u
 
 Pensado para poesía, sonetos, cuecas, diálogos y cuentos, pero sirve para cualquier texto corto. Nació para un libro homenaje de poesía criolla.
 
-**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Como biblioteca de JavaScript](#como-biblioteca-de-javascript) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Autor](#autor) · [Acerca de PEWMA.AI](#acerca-de-pewmaai) · [Licencia](#licencia)
+**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Autor](#autor) · [Acerca de PEWMA.AI](#acerca-de-pewmaai) · [Licencia](#licencia)
 
 ## Inicio rápido
 
@@ -32,7 +32,7 @@ Para ver el resultado en un libro completo: 1000 versos por Roberto ([repo](http
 | --- | --- |
 | [Escribir el manuscrito](docs/escribir-el-manuscrito.md) | Marcas de Markdown (capítulos, estrofas, diálogos, prosa) y propiedades del libro. |
 | [Publicar en GitHub Pages](docs/publicar-en-github-pages.md) | Paso a paso para dejar el libro en línea, con el QR incluido. |
-| [Configuración y temas](docs/configuracion-y-temas.md) | `chillka.yml`, temas visuales propios y uso como biblioteca. |
+| [Configuración y temas](docs/configuracion-y-temas.md) | `chillka.yml`, temas visuales propios. |
 | [Desarrollo y versiones](DEVEL.md) | Para quien modifica chillka: pruebas y cómo publicar una versión. |
 
 ---
@@ -65,15 +65,6 @@ Cada libro vive en **su propio repositorio**, y `chillka` es una dependencia suy
 - Actualizar el motor es cambiar una versión en `package.json` (`"chillka": "github:pewma-ai/chillka#v0.1.0"`); cada libro se actualiza cuando quiere.
 - Se publica con GitHub Pages desde `docs/`, sin servidor ni paso de compilación en la nube: lo que se ve es lo que se generó en tu computador. Ver [publicar en GitHub Pages](docs/publicar-en-github-pages.md).
 - `chillka init` deja el repositorio listo, con un hook de Git opcional que regenera `docs/` en cada commit.
-
-## Como biblioteca de JavaScript
-
-```js
-import { build, init } from 'chillka';
-
-init({ carpeta: 'mi-libro' });
-build({ carpeta: 'mi-libro', sinPdf: false });
-```
 
 ## Cómo funciona
 
