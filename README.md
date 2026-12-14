@@ -35,11 +35,6 @@ Para ver el resultado en un libro completo: 1000 versos por Roberto ([repo](http
 | [Configuración y temas](docs/configuracion-y-temas.md) | `chillka.yml`, temas visuales propios. |
 | [Desarrollo y versiones](DEVEL.md) | Para quien modifica chillka: pruebas y cómo publicar una versión. |
 
----
-
-> [!info] De aquí en adelante, el documento es técnico
-> Lo que sigue es referencia: requisitos, comandos, arquitectura y límites.
-
 ## Requisitos
 
 | Herramienta | Para qué | Cómo instalarla |

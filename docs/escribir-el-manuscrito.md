@@ -13,10 +13,10 @@ Van al inicio del archivo, entre dos líneas `---`. Es un subconjunto de YAML: `
 | `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes. `url` es la dirección pública del libro (la del QR); genera el `canonical` y el sitemap, y debe terminar en `/`. |
 | `fecha` | Fecha de edición `AAAA-MM-DD`. Va en los metadatos del EPUB y del PDF. Al ser fija, compilar dos veces da archivos idénticos; conviene actualizarla al publicar una versión nueva. |
 | `titular`, `anio`, `licencia`, `licencia_url` | Autoría y licencia. Se muestran en la última página («© 2026 Titular. Obra bajo licencia …») y en los metadatos. `anio` es opcional (por defecto, el año actual). |
-| `prosa` | Capítulos escritos en prosa: se justifican y las líneas se unen en párrafos. |
+| `verso` | Capítulos escritos en verso. Por defecto un capítulo es **prosa**: el texto se justifica y las líneas seguidas se unen en un párrafo. Los capítulos listados en `verso` conservan cada línea como un verso, con estrofas que nunca se parten entre hojas. |
 | `omitir` | Capítulos que no se publican (por ejemplo, un índice de trabajo del autor). |
 
-Los nombres de las listas deben coincidir con el título del capítulo, sin importar mayúsculas.
+Los nombres de las listas deben coincidir con el título del capítulo, sin importar mayúsculas. Si un nombre no coincide con ningún capítulo, `chillka build` lo avisa.
 
 ## Estructura
 
@@ -27,8 +27,8 @@ Los nombres de las listas deben coincidir con el título del capítulo, sin impo
 | `*(aclaración)*` | Nota en cursiva bajo el título. |
 | `3` o `3 - *(aclaración)*` (línea sola) | Marca numerada, por ejemplo cada cueca o brindis. |
 | Líneas seguidas, sin línea en blanco | Una estrofa: **nunca se corta** entre dos hojas. |
-| Una línea en blanco | Separa estrofas (o párrafos, en los capítulos de prosa). |
-| `*Estrella:*`, `1 - *Lupchi:*` (línea sola) | Quién habla; no cuenta como verso. |
+| Una línea en blanco | Separa estrofas (o párrafos, en los capítulos de prosa, que es lo habitual). |
+| `*Estrella:*`, `1 - *Lupchi:*` (línea sola) | Quién habla (se compone como etiqueta). |
 | `---` | Salto de hoja forzado. |
 | `*cursiva*`, `**negrita**`, `[texto](https://…)` | Énfasis y enlaces dentro del texto. |
 

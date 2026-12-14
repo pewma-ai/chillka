@@ -121,14 +121,24 @@ const norm = (s) => s.normalize('NFC').trim().toLowerCase();
 function compilar(texto) {
   const { props, cuerpo } = leerPropiedades(texto);
   const enLista = (clave, titulo) => (props[clave] || []).some((t) => norm(t) === norm(titulo));
-  const caps = partirCapitulos(limpiarParaLibro(cuerpo)).filter((c) => !enLista('omitir', c.titulo));
+  const todos = partirCapitulos(limpiarParaLibro(cuerpo));
+  // Una lista con un título que no existe casi siempre es un error de tipeo: se avisa en vez de ignorarlo.
+  for (const clave of ['verso', 'omitir']) {
+    for (const t of props[clave] || []) {
+      if (!todos.some((c) => norm(c.titulo) === norm(t))) {
+        console.warn(`Aviso: «${clave}» menciona «${t}», pero el libro no tiene un capítulo con ese título exacto.`);
+      }
+    }
+  }
+  const caps = todos.filter((c) => !enLista('omitir', c.titulo));
 
   const indice = [];
   const html = [];
   let id = 0;
 
   caps.forEach((cap, n) => {
-    const prosa = enLista('prosa', cap.titulo);
+    // Por defecto un capítulo es prosa; los capítulos de «verso» (front matter) conservan cada línea como un verso.
+    const prosa = !enLista('verso', cap.titulo);
     const tipo = prosa ? 'prosa' : 'verso';
     const capId = 'cap-' + (n + 1);
 
