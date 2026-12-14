@@ -1,0 +1,26 @@
+# Configuración de chillka para este libro.
+# Los datos del libro (título, url, tema, licencia…) van en el front matter de content/libro.md;
+# aquí solo se decide qué se genera y dónde.
+
+# Manuscrito (por defecto, content/libro.md).
+libro: content/libro.md
+
+# Carpeta publicada (la que GitHub Pages sirve: rama main, carpeta /docs). Todo lo generado va aquí dentro.
+salida: docs
+
+# Base del nombre de los archivos descargables (nombre.pdf, nombre.epub).
+nombre: {{nombre}}
+
+# Meta de versos (opcional). Si la defines, el recuento muestra cuántos faltan.
+# meta: 1000
+
+# Artefactos a generar. «web» siempre se genera (el EPUB, el PDF y el QR salen de él).
+#   web   Libro web con visor, SEO, robots.txt y sitemap.xml  → docs/index.html
+#   epub  Libro electrónico para Kindle y otros lectores       → docs/<nombre>.epub
+#   pdf   PDF A5 para imprimir (requiere uv)                   → docs/<nombre>.pdf
+#   qr    Código QR con la «url» del libro (requiere uv)       → docs/qr.svg y docs/qr.png
+artefactos:
+  - web
+  - epub
+  - pdf
+  - qr

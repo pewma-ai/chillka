@@ -1,0 +1,29 @@
+#!/bin/sh
+# Hook de pre-commit: regenera docs/ cuando el commit toca el manuscrito o chillka.yml,
+# y agrega docs/ al commit. Así lo publicado nunca queda desfasado del texto.
+#
+# Instalación (una vez por equipo):   git config core.hooksPath .githooks
+# Saltarlo en un commit puntual:      git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if [ -z "$(git diff --cached --name-only -- content temas chillka.yml)" ]; then
+  exit 0
+fi
+
+echo "pre-commit: regenerando docs/ (chillka build)..."
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: falta Node.js (https://nodejs.org). Usa 'git commit --no-verify' para omitir el hook." >&2
+  exit 1
+fi
+
+if ! npm run --silent build; then
+  echo "" >&2
+  echo "pre-commit: la compilación falló; el commit se detuvo." >&2
+  echo "Revisa el error de arriba (¿falta 'npm install'? ¿falta uv? https://docs.astral.sh/uv/) o usa 'git commit --no-verify'." >&2
+  exit 1
+fi
+
+git add docs
+echo "pre-commit: docs/ actualizado y agregado al commit."

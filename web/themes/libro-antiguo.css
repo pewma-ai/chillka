@@ -1,0 +1,76 @@
+/*
+ * chillka · tema «libro antiguo»
+ * Papel marfil, tinta sepia, serif clásica (EB Garamond), versalitas y adornos.
+ * Se carga después de ../book.css y le cambia los colores, la tipografía y los adornos.
+ * Para crear otro tema, copia este archivo y cambia los valores.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --papel: #f5efe2;
+  --papel-borde: #ebe2cf;
+  --mesa: #ddd2bc;
+  --tinta: #2b241d;
+  --tinta-suave: #6b5d4c;
+  --sombra: 43, 36, 29;
+  --serif: "EB Garamond", "Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+body {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Portada */
+.portada .marco { border: 1px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: 0.35em; }
+.antetitulo, .pie { font-variant-caps: all-small-caps; letter-spacing: 0.18em; color: var(--tinta-suave); }
+.titulo-por { font-style: italic; font-weight: 400; }
+.filete { border-top: 1px solid var(--tinta); }
+.subtitulo { font-style: italic; }
+.autor { font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.ornamento-pie { letter-spacing: 0.6em; color: var(--tinta-suave); }
+
+/* Índice, capítulos y piezas */
+.indice-titulo, .cap-nombre, .pieza { font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-weight: 500; }
+.indice a:hover .ind-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ind-numero { color: var(--tinta-suave); }
+.ind-nombre { font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
+.ind-relleno { border-bottom: 1px dotted var(--tinta-suave); }
+.ind-pagina { font-variant-numeric: oldstyle-nums; }
+.capitulo::after { content: "❦"; color: var(--tinta-suave); }
+.nota { font-style: italic; color: var(--tinta-suave); }
+.nota em { font-style: normal; }
+.marca-num { font-variant-numeric: oldstyle-nums; }
+.marca-num::before, .marca-num::after { content: " · "; color: var(--tinta-suave); }
+.marca-nota { color: var(--tinta-suave); }
+.verso.etiqueta { color: var(--tinta-suave); }
+.colofon { color: var(--tinta-suave); }
+.descargas a { text-decoration-color: var(--tinta-suave); }
+.licencia, .generado, .qr-leyenda { color: var(--tinta-suave); }
+
+/* Visor */
+html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, var(--mesa) 75%); }
+.cabeza { font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.folio { font-variant-numeric: oldstyle-nums; }
+#barra button { font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+#barra button[data-accion="anterior"], #barra button[data-accion="siguiente"],
+#barra button.aa, #barra button.ayuda-b { font-variant-caps: normal; letter-spacing: 0; }
+#indicador { font-variant-numeric: oldstyle-nums; }
+#visor.doble #barra .sep { background: rgba(107, 93, 76, 0.3); }
+
+/* Ventanas */
+#ayuda .caja { border: 1px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: 4px; }
+#ayuda h2 { font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+#ayuda kbd { background: #fbf8f1; }
+#ajustes { border: 1px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: 3px; }
+#ajustes output { font-variant-numeric: oldstyle-nums; }
+
+/* Impresión: número de página al pie, discreto y centrado */
+@page { @bottom-center { content: counter(page); font-family: "EB Garamond", Georgia, serif; font-size: 9.5pt; color: #6b5d4c; } }
+@page :first { @bottom-center { content: ""; } }
+@media print {
+  body { color: #1d1812; }
+  .portada .marco { outline: none; border: 1.1mm double #1d1812; }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "chillka",
+  "version": "0.1.0",
+  "description": "Genera libros interactivos (web, EPUB, PDF y QR) a partir de un manuscrito en Markdown.",
+  "keywords": ["libro", "book", "markdown", "epub", "pdf", "github-pages", "poesía"],
+  "license": "Apache-2.0",
+  "author": "Juan Pablo Gil",
+  "homepage": "https://github.com/pewma-ai/chillka#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/pewma-ai/chillka.git" },
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs", "./package.json": "./package.json" },
+  "bin": { "chillka": "bin/chillka.mjs" },
+  "files": ["bin", "src", "web", "fonts", "plantilla", "docs", "LICENSE", "NOTICE", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "{{nombre}}",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Libro generado con chillka",
+  "type": "module",
+  "scripts": {
+    "build": "chillka build",
+    "build:rapido": "chillka build --sin-pdf",
+    "revisar": "chillka revisar"
+  },
+  "devDependencies": {
+    "chillka": "github:pewma-ai/chillka#v{{version}}"
+  },
+  "engines": { "node": ">=20" }
+}
