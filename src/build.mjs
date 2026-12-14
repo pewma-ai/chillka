@@ -331,6 +331,8 @@ export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
   const destino = join(dirSalida, rutaLib);
   rmSync(destino, { recursive: true, force: true });
   cpSync(join(PAQUETE, 'web'), destino, { recursive: true, filter: (o) => !o.endsWith('.DS_Store') });
+  // El lector es código Apache 2.0: se entrega junto a su licencia y su aviso.
+  for (const f of ['LICENSE', 'NOTICE']) cpSync(join(PAQUETE, f), join(destino, f));
   const temaElegido = join(destino, 'themes', `${props.tema || 'libro-antiguo'}.css`);
   if (!existsSync(temaElegido)) {
     // Tema propio del libro: dirSalida «temas/» junto al manuscrito.
