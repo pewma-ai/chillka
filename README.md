@@ -24,8 +24,8 @@ npm run build
 
 Abre `mi-libro/docs/index.html` en el navegador (doble clic; no hace falta servidor). Para cambiar el contenido, edita `content/libro.md` y vuelve a ejecutar `npm run build`.
 
-> [!note] Repositorio privado
-> Mientras `chillka` sea un repositorio privado, `npx github:…` y la dependencia de GitHub del libro necesitan acceso: tener sesión de Git con permiso sobre `pewma-ai/chillka`. Cuando se publique en npm, bastará `npx chillka init mi-libro` y la dependencia pasará a `"chillka": "^0.1.0"`.
+> [!note] Todavía no está en npm
+> Por ahora se instala desde GitHub (`npx github:…`). Cuando se publique en npm, bastará `npx chillka init mi-libro` y la dependencia pasará a `"chillka": "^0.1.0"`.
 
 Para ver el resultado en un libro completo: [libro de ejemplo](https://github.com/jpgil/libro-de-ejemplo).
 

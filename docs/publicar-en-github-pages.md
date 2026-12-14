@@ -81,7 +81,7 @@ Si la compilación falla, el commit se detiene y muestra el error. Para saltarlo
 
 ## Alternativa con GitHub Actions
 
-Si prefieres que GitHub compile el libro en lugar de subir `docs/`, puedes usar un flujo de trabajo y quitar `docs/` del control de versiones. Es un camino distinto: la fuente de Pages pasa a ser **GitHub Actions** (*Settings → Pages → Source → GitHub Actions*) y el repositorio de `chillka` debe ser accesible desde el flujo. Ejemplo de `.github/workflows/pages.yml`:
+Si prefieres que GitHub compile el libro en lugar de subir `docs/`, puedes usar un flujo de trabajo y quitar `docs/` del control de versiones. Es un camino distinto: la fuente de Pages pasa a ser **GitHub Actions** (*Settings → Pages → Source → GitHub Actions*). Ejemplo de `.github/workflows/pages.yml`:
 
 ```yaml
 name: Publicar libro
@@ -112,7 +112,7 @@ jobs:
 ```
 
 > [!note] Sin probar
-> Esta alternativa no está probada en este repositorio; el camino de referencia es el de `docs/` en `main`. Mientras `chillka` sea privado, `npm ci` en Actions necesita un token con acceso a ese repositorio.
+> Esta alternativa no está probada en este repositorio; el camino de referencia es el de `docs/` en `main`.
 
 ## Solución de problemas
 
