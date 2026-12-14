@@ -327,7 +327,7 @@ export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
   // GitHub Pages busca .nojekyll dentro de la dirSalida publicada: sin él ejecuta Jekyll sobre el libro.
   writeFileSync(join(dirSalida, '.nojekyll'), '');
 
-  // Copia del lector y de los temas: la dirSalida publicada debe bastarse sola.
+  // Copia del lector y de los temas: la carpeta publicada debe bastarse sola.
   const destino = join(dirSalida, rutaLib);
   rmSync(destino, { recursive: true, force: true });
   cpSync(join(PAQUETE, 'web'), destino, { recursive: true, filter: (o) => !o.endsWith('.DS_Store') });
