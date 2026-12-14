@@ -9,7 +9,7 @@ Generador de **libros interactivos** a partir de un manuscrito en Markdown. De u
 | **EPUB 3** | Para Kindle y otros lectores. |
 | **Código QR** | SVG vectorial y PNG con la dirección pública del libro. |
 
-Pensado para poesía, sonetos, cuecas, diálogos y cuentos, pero sirve para cualquier texto corto. Nació para un libro homenaje de poesía criolla.
+Pensado para poesía, sonetos, diálogos y cuentos, pero sirve para cualquier texto corto. Nació para un libro homenaje de poesía criolla.
 
 **Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Autor](#autor) · [Acerca de PEWMA.AI](#acerca-de-pewmaai) · [Licencia](#licencia)
 
@@ -33,6 +33,7 @@ Para ver el resultado en un libro completo: 1000 versos por Roberto ([repo](http
 | [Escribir el manuscrito](docs/escribir-el-manuscrito.md) | Marcas de Markdown (capítulos, estrofas, diálogos, prosa) y propiedades del libro. |
 | [Publicar en GitHub Pages](docs/publicar-en-github-pages.md) | Paso a paso para dejar el libro en línea, con el QR incluido. |
 | [Configuración y temas](docs/configuracion-y-temas.md) | `chillka.yml`, temas visuales propios. |
+| [Varios libros en un repositorio](docs/varios-libros-en-un-repositorio.md) | Cómo reunir más de un libro bajo una misma dirección de Pages. |
 | [Desarrollo y versiones](DEVEL.md) | Para quien modifica chillka: pruebas y cómo publicar una versión. |
 
 ## Requisitos
