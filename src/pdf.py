@@ -118,7 +118,9 @@ class Lector(HTMLParser):
                     self._b["versos"] = []
                 self._tag = tag
             return
-        if tag == "span":
+        if tag == "a" and self._b["t"] == "generado":
+            self._b["href"] = a.get("href", "")
+        elif tag == "span":
             if "verso" in c and self._b["t"] == "estrofa":
                 self._verso = {"x": "", "etiqueta": "etiqueta" in c}
                 self._b["versos"].append(self._verso)
@@ -521,7 +523,9 @@ def dibujar_generado(pdf: Libro, b: dict, hay_enlaces: bool, paginas: dict[str, 
     pdf.ln(5)
     pdf.set_font(pdf.F, "I", 9.5)
     pdf.set_text_color(*TINTA_SUAVE)
-    pdf.cell(pdf.util, 5, b["campos"].get("x", "").strip(), align="C", new_x="LMARGIN", new_y="NEXT")
+    # Con enlace (repositorio de chillka), toda la línea es clicable.
+    pdf.cell(pdf.util, 5, b["campos"].get("x", "").strip(), align="C", link=b.get("href", ""),
+             new_x="LMARGIN", new_y="NEXT")
     pdf.set_text_color(*TINTA)
 
 

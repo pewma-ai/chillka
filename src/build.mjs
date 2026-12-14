@@ -20,6 +20,9 @@ import { crearEpub } from './epub.mjs';
 // Carpeta del paquete chillka (lector, temas, tipografías y scripts de Python).
 const PAQUETE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const rutaLib = 'chillka';   // el lector se copia junto al libro, en <salida>/chillka/
+// Dirección del repositorio de chillka, tomada de «repository.url» en package.json (única fuente).
+const URL_CHILLKA = JSON.parse(readFileSync(join(PAQUETE, 'package.json'), 'utf8'))
+  .repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 
 // ---------------------------------------------------------------------------
 // Front matter (subconjunto de YAML: «clave: valor» y listas «  - elemento»)
@@ -216,7 +219,7 @@ function bloqueDescargas(descargas, props = {}, qr = false) {
   const lista = descargas.map((d) => `    <li><a href="${escapar(d.archivo)}" download>${escapar(d.etiqueta)}</a></li>`).join('\n');
   return `<hr class="salto">
 <section class="descargas" id="descargas">
-${descargas.length ? `  <h2 class="descargas-titulo">Descargar este libro</h2>\n  <ul>\n${lista}\n  </ul>\n` : ''}${qr ? `  <img class="qr" src="qr.svg" alt="Código QR con la dirección del libro">\n  <p class="qr-leyenda">Escanea para abrir el libro</p>\n` : ''}${lineaLicencia(props)}  <p class="generado">Generado con <span class="chillka">chillka</span></p>
+${descargas.length ? `  <h2 class="descargas-titulo">Descargar este libro</h2>\n  <ul>\n${lista}\n  </ul>\n` : ''}${qr ? `  <img class="qr" src="qr.svg" alt="Código QR con la dirección del libro">\n  <p class="qr-leyenda">Escanea para abrir el libro</p>\n` : ''}${lineaLicencia(props)}  <p class="generado">Generado con <a class="chillka" href="${escapar(URL_CHILLKA)}">chillka</a></p>
 </section>`;
 }
 
@@ -358,7 +361,7 @@ export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
   if (artefactos.includes('epub')) {
     const rutaQr = join(dirSalida, 'qr.png');
     const qrPng = resultado.qr && existsSync(rutaQr) ? readFileSync(rutaQr) : null;
-    const epub = crearEpub(resultado, { nombre, url: props.url, qrPng });
+    const epub = crearEpub(resultado, { nombre, url: props.url, qrPng, urlChillka: URL_CHILLKA });
     writeFileSync(join(dirSalida, `${nombre}.epub`), epub);
     console.log(`Escrito ${join(salida, `${nombre}.epub`)} · ${(epub.length / 1024).toFixed(0)} KB`);
   }

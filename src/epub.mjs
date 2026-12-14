@@ -130,9 +130,10 @@ section.descargas { text-align: center; margin-top: 30%; }
 
 /**
  * resultado: { props, indice, cuerpoHtml, descargas }   (lo que compila build.mjs)
- * opciones:  { nombre, url }  (url = dirección pública del libro, con «/» final; puede faltar)
+ * opciones:  { nombre, url, qrPng, urlChillka }  (url = dirección pública del libro, con «/» final; puede faltar;
+ *            urlChillka = repositorio de chillka, para la firma de la última página)
  */
-export function crearEpub(resultado, { nombre, url, qrPng = null }) {
+export function crearEpub(resultado, { nombre, url, qrPng = null, urlChillka = '' }) {
   const { props, indice, cuerpoHtml, descargas } = resultado;
   const idioma = props.idioma || 'es';
   const titulo = props.titulo || 'Libro';
@@ -163,7 +164,7 @@ ${props.autor ? `<p class="autor">${esc(props.autor)}</p>` : ''}
     : '';
   const paginaDescargas = `<section class="descargas">
 ${enlaces.length ? `<h2 class="descargas-titulo">Descargar este libro</h2>\n<ul>\n${enlaces.map((e) => `<li><a href="${esc(e.href)}">${esc(e.etiqueta)}</a></li>`).join('\n')}\n</ul>` : ''}
-${qrPng ? '<p><img class="qr" src="qr.png" alt="Código QR con la dirección del libro"/></p>\n<p class="qr-leyenda">Escanea para abrir el libro</p>\n' : ''}${licencia}<p class="generado">Generado con chillka</p>
+${qrPng ? '<p><img class="qr" src="qr.png" alt="Código QR con la dirección del libro"/></p>\n<p class="qr-leyenda">Escanea para abrir el libro</p>\n' : ''}${licencia}<p class="generado">Generado con ${urlChillka ? `<a href="${esc(urlChillka)}">chillka</a>` : 'chillka'}</p>
 </section>`;
 
   const nav = `<nav epub:type="toc" id="toc">

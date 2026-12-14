@@ -11,7 +11,7 @@ Vive en la raíz del libro y decide **qué se genera y dónde**. Los datos del l
 | `nombre` | Base del nombre de los archivos descargables (`nombre.pdf`, `nombre.epub`). | El título del libro, sin tildes ni espacios |
 | `artefactos` | Lista de lo que se genera: `web` (siempre), `epub`, `pdf`, `qr`. | Solo `web` |
 
-El `qr` requiere la propiedad `url` en el manuscrito. La última página del libro enlaza a los PDF y EPUB activados, muestra el QR y firma «Generado con chillka».
+El `qr` requiere la propiedad `url` en el manuscrito. La última página del libro enlaza a los PDF y EPUB activados, muestra el QR y firma «Generado con chillka», con enlace al [repositorio de chillka](https://github.com/pewma-ai/chillka) en el libro web, el PDF y el EPUB.
 
 ## Temas
 

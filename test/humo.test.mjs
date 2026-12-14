@@ -25,6 +25,9 @@ test('init y build generan el libro web y el EPUB', () => {
     assert.match(html, /<title>Mi libro por chillka<\/title>/);
     assert.ok(!html.includes('Los callouts como este'), 'los callouts no deben publicarse');
     assert.ok(existsSync(join(libro, 'docs', 'chillka', 'reader.js')));
+    // La firma de la última página enlaza al repositorio de chillka (tomado de package.json).
+    const repo = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).repository.url.replace(/^git\+|\.git$/g, '');
+    assert.ok(html.includes(`Generado con <a class="chillka" href="${repo}">chillka</a>`), 'la firma debe enlazar a chillka');
     assert.ok(existsSync(join(libro, 'docs', 'mi-libro.epub')));
     assert.equal(r.indice.length, 4);
     if (hayUv) assert.ok(existsSync(join(libro, 'docs', 'mi-libro.pdf')));
