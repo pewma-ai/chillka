@@ -11,7 +11,7 @@ Generador de **libros interactivos** a partir de un manuscrito en Markdown. De u
 
 Pensado para poesía, sonetos, cuecas, diálogos y cuentos, pero sirve para cualquier texto corto. Nació para un libro homenaje de poesía criolla.
 
-**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Cómo funciona](#cómo-funciona) · [Guías](#guías) · [Desarrollo](#desarrollo) · [Licencia](#licencia)
+**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Como biblioteca de JavaScript](#como-biblioteca-de-javascript) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Licencia](#licencia)
 
 ## Inicio rápido
 
@@ -27,6 +27,22 @@ Abre `mi-libro/docs/index.html` en el navegador (doble clic; no hace falta servi
 > [!note] Repositorio privado
 > Mientras `chillka` sea un repositorio privado, `npx github:…` y la dependencia de GitHub del libro necesitan acceso: tener sesión de Git con permiso sobre `pewma-ai/chillka`. Cuando se publique en npm, bastará `npx chillka init mi-libro` y la dependencia pasará a `"chillka": "^0.1.0"`.
 
+Para ver el resultado en un libro completo: [libro de ejemplo](https://github.com/jpgil/libro-de-ejemplo).
+
+## Guías
+
+| Guía | Para qué |
+| --- | --- |
+| [Escribir el manuscrito](docs/escribir-el-manuscrito.md) | Marcas de Markdown (capítulos, estrofas, diálogos, prosa) y propiedades del libro. |
+| [Publicar en GitHub Pages](docs/publicar-en-github-pages.md) | Paso a paso para dejar el libro en línea, con el QR incluido. |
+| [Configuración y temas](docs/configuracion-y-temas.md) | `chillka.yml`, temas visuales propios y uso como biblioteca. |
+| [Desarrollo y versiones](DEVEL.md) | Para quien modifica chillka: pruebas y cómo publicar una versión. |
+
+---
+
+> [!info] De aquí en adelante, el documento es técnico
+> Lo que sigue es referencia: requisitos, comandos, arquitectura y límites.
+
 ## Requisitos
 
 | Herramienta | Para qué | Cómo instalarla |
@@ -34,24 +50,15 @@ Abre `mi-libro/docs/index.html` en el navegador (doble clic; no hace falta servi
 | [Node.js](https://nodejs.org) 20 o superior | Libro web y EPUB (no hay otras dependencias de Node) | Instalador oficial |
 | [uv](https://docs.astral.sh/uv/) | PDF y QR. Descarga solo Python 3.11 o superior y las bibliotecas (`fpdf2`, `pyphen`, `segno`) | `brew install uv` |
 
-Sin `uv`, `chillka build --no-pdf` genera el libro web y el EPUB; el PDF y el QR se omiten con un aviso.
+Sin `uv`, `chillka build --no-pdf` genera el libro web y el EPUB; el QR se omite con un aviso.
 
 ## Comandos
 
 ```bash
 chillka init [carpeta]       # crea un libro nuevo con un manuscrito de ejemplo
 chillka build [carpeta]      # genera lo que pida chillka.yml
-chillka build --no-pdf      # igual, sin regenerar el PDF (más rápido)
+chillka build --no-pdf       # igual, sin regenerar el PDF (más rápido)
 chillka revisar [carpeta]    # solo el recuento de versos; no escribe nada
-```
-
-También se puede usar como biblioteca de JavaScript:
-
-```js
-import { build, init } from 'chillka';
-
-init({ carpeta: 'mi-libro' });
-build({ carpeta: 'mi-libro', sinPdf: false, soloRevisar: false });
 ```
 
 ## Un libro por repositorio
@@ -59,9 +66,18 @@ build({ carpeta: 'mi-libro', sinPdf: false, soloRevisar: false });
 Cada libro vive en **su propio repositorio**, y `chillka` es una dependencia suya. Es la forma que recomienda este proyecto:
 
 - El libro solo contiene lo suyo: `content/libro.md`, `chillka.yml` y lo generado en `docs/`. No lleva una copia del código.
-- Actualizar el motor es cambiar una versión en `package.json` (`"chillka": "github:pewma-ai/chillka#v0.1.0"`); todos los libros se actualizan igual, cuando quieran.
+- Actualizar el motor es cambiar una versión en `package.json` (`"chillka": "github:pewma-ai/chillka#v0.1.0"`); cada libro se actualiza cuando quiere.
 - Se publica con GitHub Pages desde `docs/`, sin servidor ni paso de compilación en la nube: lo que se ve es lo que se generó en tu computador. Ver [publicar en GitHub Pages](docs/publicar-en-github-pages.md).
 - `chillka init` deja el repositorio listo, con un hook de Git opcional que regenera `docs/` en cada commit.
+
+## Como biblioteca de JavaScript
+
+```js
+import { build, init } from 'chillka';
+
+init({ carpeta: 'mi-libro' });
+build({ carpeta: 'mi-libro', sinPdf: false, soloRevisar: false });
+```
 
 ## Cómo funciona
 
@@ -80,7 +96,7 @@ flowchart LR
 
 El libro es un sitio **estático**: el compilador embebe el texto completo en `index.html` y `reader.js` lo pagina en el navegador. El EPUB y el PDF salen del mismo HTML compilado, así que el manuscrito se interpreta una sola vez. Si JavaScript falla, el libro se lee como una columna normal.
 
-### Estructura de este repositorio
+## Estructura del repositorio
 
 | Ruta | Rol |
 | --- | --- |
@@ -89,18 +105,17 @@ El libro es un sitio **estático**: el compilador embebe el texto completo en `i
 | `web/` | Lo que se copia junto al libro publicado: `reader.js`, `book.css` y `themes/`. |
 | `fonts/` | EB Garamond para el PDF (no se publica con el libro). |
 | `plantilla/` | Lo que crea `chillka init`. |
-| `docs/` | Documentación. |
+| `docs/` | Guías de uso. |
 | `test/` | Prueba de humo: crea un libro y lo compila. |
 | `DEVEL.md` | Guía para desarrollar chillka y publicar versiones. |
 
+## Limitaciones
+
 > [!warning] Dependencias externas en el navegador
-> El lector carga [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT) desde jsDelivr y la tipografía del tema desde Google Fonts. Sin conexión, el libro se lee igual, pero en modo texto y sin animación de hojas. Los textos de la interfaz (botones, ayuda) están en español.
+> El lector carga [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT) desde jsDelivr y la tipografía del tema desde Google Fonts. Sin conexión, el libro se lee igual, pero en modo texto y sin animación de hojas.
 
-## Guías
-
-- [Escribir el manuscrito](docs/escribir-el-manuscrito.md): marcas de Markdown y propiedades del libro.
-- [Configuración y temas](docs/configuracion-y-temas.md): `chillka.yml`, temas visuales y uso como biblioteca.
-- [Publicar en GitHub Pages](docs/publicar-en-github-pages.md): paso a paso, QR incluido.
+- Los textos de la interfaz del lector (botones, ayuda) están solo en español.
+- El PDF y el QR requieren `uv`.
 
 ## Desarrollo
 
