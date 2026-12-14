@@ -11,7 +11,7 @@ Generador de **libros interactivos** a partir de un manuscrito en Markdown. De u
 
 Pensado para poesía, sonetos, cuecas, diálogos y cuentos, pero sirve para cualquier texto corto. Nació para un libro homenaje de poesía criolla.
 
-**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Como biblioteca de JavaScript](#como-biblioteca-de-javascript) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Autoría](#autoría) · [Licencia](#licencia)
+**Contenido de este documento:** [Inicio rápido](#inicio-rápido) · [Guías](#guías) · [Requisitos](#requisitos) · [Comandos](#comandos) · [Un libro por repositorio](#un-libro-por-repositorio) · [Como biblioteca de JavaScript](#como-biblioteca-de-javascript) · [Cómo funciona](#cómo-funciona) · [Estructura del repositorio](#estructura-del-repositorio) · [Limitaciones](#limitaciones) · [Desarrollo](#desarrollo) · [Autor](#autor) · [Acerca de PEWMA.AI](#acerca-de-pewmaai) · [Licencia](#licencia)
 
 ## Inicio rápido
 
@@ -124,11 +124,21 @@ npm test     # crea un libro en una carpeta temporal y lo compila (EPUB y web; P
 
 Versionado y publicación de versiones: [DEVEL.md](DEVEL.md).
 
-## Autoría
+## Autor
 
-Autor: Juan Pablo Gil. El código fue generado con la asistencia de Claude Sonnet 5.5 (Anthropic).
+**Juan Pablo Gil**  
+[![Email](https://img.shields.io/badge/Email-juanpablogil%40gmail.com-blue?style=flat-square&logo=gmail)](mailto:juanpablogil@gmail.com)
+
+Coautoría: el código fue generado con la asistencia de **Claude Sonnet 5.5** (Anthropic).
+
+## Acerca de PEWMA.AI
+
+Este proyecto está respaldado por **PEWMA.AI**, un laboratorio de innovación dedicado a la creación de herramientas y soluciones basadas en inteligencia artificial para el Sur Global.
+
+🌐 [pewma.ai](https://pewma.ai)
 
 ## Licencia
 
-[Apache 2.0](LICENSE) para el código. La tipografía EB Garamond (`fonts/`) va bajo [SIL OFL 1.1](fonts/OFL.txt). Ver [NOTICE](NOTICE).
-Los libros que generes son tuyos: chillka no impone licencia sobre el contenido ni sobre lo generado.
+Este proyecto está licenciado bajo la licencia **Apache 2.0**. Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+La tipografía EB Garamond (`fonts/`) va bajo [SIL OFL 1.1](fonts/OFL.txt); ver [NOTICE](NOTICE). Los libros que generes son tuyos: chillka no impone licencia sobre el contenido ni sobre lo generado.
