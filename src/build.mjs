@@ -272,7 +272,7 @@ ${props.licencia_url ? `<link rel="license" href="${t('licencia_url')}">\n` : ''
 <body>
 <article id="texto" lang="${t('idioma', 'es')}">
 
-${portadaImg ? `<section class="portada portada-imagen" id="portada">
+${portadaImg ? `<section class="portada portada-imagen" id="portada"${/^#[0-9a-f]{3,8}$/i.test(props.portada_fondo || '') ? ` style="--portada-fondo: ${props.portada_fondo}"` : ''}>
   <h1 class="solo-lectores">${escapar(titulo)}</h1>
   <img class="portada-img" src="${escapar(portadaImg.archivo)}" alt="${escapar('Portada de «' + titulo + '»')}">
 </section>` : `<section class="portada" id="portada">
