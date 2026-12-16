@@ -1,6 +1,6 @@
 {
   "name": "chillka",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Genera libros interactivos (web, EPUB, PDF y QR) a partir de un manuscrito en Markdown.",
   "keywords": [
     "libro",
