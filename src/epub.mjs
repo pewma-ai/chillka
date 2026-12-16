@@ -105,8 +105,8 @@ h2.capitulo { margin: 3em 0 1.4em; page-break-before: always; break-before: page
 h3.pieza { font-size: 0.95em; letter-spacing: 0.12em; margin: 1.6em 0 0.8em; page-break-after: avoid; }
 p.parrafo { margin: 0; text-align: justify; text-indent: 1.4em; }
 p.parrafo.primero { text-indent: 0; }
-.estrofa { margin: 0 0 1em 0; page-break-inside: avoid; }
-.verso { display: block; padding-left: 1.3em; text-indent: -1.3em; margin-left: 0; }
+.estrofa { margin: 0 0 1em 0; text-align: center; page-break-inside: avoid; }
+.verso { display: block; margin: 0; padding: 0; text-indent: 0; text-align: center; }
 .verso.etiqueta { font-style: italic; }
 p.nota { text-align: center; font-style: italic; margin: 0 0 1em; }
 p.marca { text-align: center; margin: 1.4em 0 0.6em; letter-spacing: 0.08em; page-break-after: avoid; }
