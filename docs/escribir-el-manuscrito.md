@@ -9,6 +9,7 @@ Van al inicio del archivo, entre dos líneas `---`. Es un subconjunto de YAML: `
 | Propiedad | Para qué sirve |
 | --- | --- |
 | `titulo`, `antetitulo`, `subtitulo`, `autor`, `pie` | Textos de la portada. En el título, « por » se compone en cursiva y salta de línea. |
+| `portada` | Imagen de portada (`.jpg`, `.png` o `.webp`), con la ruta desde la carpeta del libro, por ejemplo `content/portada.jpg`. Reemplaza la portada de texto en el libro web, el PDF y el EPUB, así que la imagen debe traer el título. Proporción ideal 2:3; ancho de unos 1400 px (más pesa sin necesidad). |
 | `tema` | Tema visual (por defecto, `libro-antiguo`). Ver [configuración y temas](configuracion-y-temas.md). |
 | `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes. `url` es la dirección pública del libro (la del QR); genera el `canonical` y el sitemap, y debe terminar en `/`. |
 | `fecha` | Fecha de edición `AAAA-MM-DD`. Va en los metadatos del EPUB y del PDF. Al ser fija, compilar dos veces da archivos idénticos; conviene actualizarla al publicar una versión nueva. |

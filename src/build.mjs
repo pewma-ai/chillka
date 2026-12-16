@@ -12,7 +12,7 @@
  * web/book.css usa el mismo flujo con saltos de página de papel.
  */
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { crearEpub } from './epub.mjs';
@@ -226,13 +226,16 @@ ${descargas.length ? `  <h2 class="descargas-titulo">Descargar este libro</h2>\n
 const LOCALES = { es: 'es_ES', en: 'en_US', pt: 'pt_BR', fr: 'fr_FR', de: 'de_DE', it: 'it_IT' };
 const localeOg = (idioma = 'es') => LOCALES[idioma] || idioma.replace('-', '_');
 
+// Imágenes admitidas como portada (propiedad «portada» del libro).
+const TIPOS_IMAGEN = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+
 const nombreArchivo = (texto) => texto.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'libro';
 
 // ---------------------------------------------------------------------------
 // Página
 
-function pagina({ props, indice, cuerpoHtml, descargas = [], qr = false }) {
+function pagina({ props, indice, cuerpoHtml, descargas = [], qr = false, portadaImg = null }) {
   const t = (k, d = '') => escapar(props[k] || d);
   const titulo = props.titulo || 'Libro';
   const tituloHtml = escapar(titulo).replace(/\s+por\s+/, '<br><span class="titulo-por">por</span> ');
@@ -257,7 +260,7 @@ ${props.url ? `<link rel="canonical" href="${t('url')}">\n<meta property="og:url
 <meta property="og:description" content="${escapar(props.descripcion || props.subtitulo || '')}">
 <meta property="og:type" content="book">
 <meta property="og:locale" content="${escapar(localeOg(props.idioma))}">
-<meta name="twitter:card" content="summary">
+${portadaImg && props.url ? `<meta property="og:image" content="${escapar(props.url + portadaImg.archivo)}">\n` : ''}<meta name="twitter:card" content="${portadaImg && props.url ? 'summary_large_image' : 'summary'}">
 ${props.licencia_url ? `<link rel="license" href="${t('licencia_url')}">\n` : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Book', name: titulo, inLanguage: props.idioma || 'es', description: props.descripcion || props.subtitulo || '', genre: props.subtitulo || '', ...(props.url ? { url: props.url } : {}), ...(props.licencia_url ? { license: props.licencia_url } : {}) })}</script>
 <meta name="theme-color" content="#f5efe2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,7 +272,10 @@ ${props.licencia_url ? `<link rel="license" href="${t('licencia_url')}">\n` : ''
 <body>
 <article id="texto" lang="${t('idioma', 'es')}">
 
-<section class="portada" id="portada">
+${portadaImg ? `<section class="portada portada-imagen" id="portada">
+  <h1 class="solo-lectores">${escapar(titulo)}</h1>
+  <img class="portada-img" src="${escapar(portadaImg.archivo)}" alt="${escapar('Portada de «' + titulo + '»')}">
+</section>` : `<section class="portada" id="portada">
   <div class="marco">
     <p class="antetitulo">${t('antetitulo')}</p>
     <div class="ornamento" aria-hidden="true">❦</div>
@@ -280,7 +286,7 @@ ${props.licencia_url ? `<link rel="license" href="${t('licencia_url')}">\n` : ''
     <div class="ornamento ornamento-pie" aria-hidden="true">✦ ✦ ✦</div>
     <p class="pie">${t('pie')}</p>
   </div>
-</section>
+</section>`}
 
 <nav class="indice" id="indice" aria-label="Índice">
   <h2 class="indice-titulo">Índice</h2>
@@ -321,12 +327,21 @@ export function build({ carpeta = process.cwd(), sinPdf = false } = {}) {
   }));
 
   const props = resultado.props;
+  // «portada»: imagen de portada (ruta desde la carpeta del libro). Sin ella, la portada se compone con texto.
+  if (props.portada) {
+    const rutaImg = resolve(raiz, props.portada);
+    if (!existsSync(rutaImg)) throw new Error(`No encuentro la imagen de portada: ${rutaImg}`);
+    const ext = extname(rutaImg).toLowerCase();
+    if (!TIPOS_IMAGEN[ext]) throw new Error(`La portada debe ser ${Object.keys(TIPOS_IMAGEN).join(', ')} (no «${ext}»).`);
+    resultado.portadaImg = { archivo: `portada${ext}`, datos: readFileSync(rutaImg), tipo: TIPOS_IMAGEN[ext] };
+  }
   // «salida»: carpeta que se publica (por defecto «docs», la que GitHub Pages puede servir).
   // Todo lo generado vive ahí dentro: el libro, robots.txt, sitemap.xml y una copia del lector.
   salida = (config.salida || props.salida || 'docs').replace(/^\.?\/+|\/+$/g, '') || '.';
   const dirSalida = resolve(raiz, salida);
   mkdirSync(dirSalida, { recursive: true });
   writeFileSync(join(dirSalida, 'index.html'), pagina(resultado));
+  if (resultado.portadaImg) writeFileSync(join(dirSalida, resultado.portadaImg.archivo), resultado.portadaImg.datos);
   // GitHub Pages busca .nojekyll dentro de la carpeta publicada: sin él ejecuta Jekyll sobre el libro.
   writeFileSync(join(dirSalida, '.nojekyll'), '');
 

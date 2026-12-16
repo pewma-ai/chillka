@@ -100,6 +100,9 @@ class Lector(HTMLParser):
         if tag == "section" and "descargas" in c:
             self._desc = True
             return
+        if self._portada and tag == "img" and "portada-img" in c:
+            self.bloques.append({"t": "portada-img", "src": a.get("src", ""), "portada": True})
+            return
         if self._desc and tag == "img" and "qr" in c:
             self.bloques.append({"t": "qr", "src": a.get("src", ""), "portada": False})
             return
@@ -290,7 +293,29 @@ def lineas_de(pdf: Libro, texto: str, ancho: float) -> int:
     return len(pdf.multi_cell(ancho, pdf.lh, texto, markdown=True, align="L", dry_run=True, output="LINES"))
 
 
-def dibujar_portada(pdf: Libro, c: dict[str, dict]) -> None:
+def dibujar_portada_imagen(pdf: Libro, ruta: Path) -> None:
+    """Portada a página completa: la imagen a todo el alto, centrada; los costados se rellenan con el color de su borde."""
+    from PIL import Image
+    with Image.open(ruta) as im:
+        ancho_px, alto_px = im.size
+        muestra = im.convert("RGB").crop((0, 0, max(1, ancho_px // 40), max(1, alto_px // 40))).resize((1, 1))
+        fondo = muestra.getpixel((0, 0))
+    pdf.pagina_nueva()
+    pdf.set_fill_color(*fondo)
+    pdf.rect(0, 0, pdf.w, pdf.h, style="F")
+    alto = pdf.h
+    ancho = alto * ancho_px / alto_px
+    if ancho > pdf.w:                     # más ancha que la hoja: se ajusta al ancho
+        ancho, alto = pdf.w, pdf.w * alto_px / ancho_px
+    pdf.image(str(ruta), x=(pdf.w - ancho) / 2, y=(pdf.h - alto) / 2, w=ancho, h=alto)
+    pdf.set_fill_color(*TINTA)
+    pdf.cuerpo()
+
+
+def dibujar_portada(pdf: Libro, c: dict[str, dict], carpeta: Path) -> None:
+    if "portada-img" in c:
+        dibujar_portada_imagen(pdf, carpeta / c["portada-img"]["src"])
+        return
     pdf.pagina_nueva()
     x, y, w, h = 14.0, 16.0, pdf.w - 14.0 - 12.0, 176.0
     pdf.set_draw_color(*TINTA)
@@ -532,7 +557,7 @@ def dibujar_generado(pdf: Libro, b: dict, hay_enlaces: bool, paginas: dict[str, 
 def construir(lector: Lector, rutas: dict[str, str], paginas: dict[str, int]) -> Libro:
     pdf = Libro(rutas, lector.meta)
     portada = {b["t"]: b for b in lector.bloques if b.get("portada")}
-    dibujar_portada(pdf, portada)
+    dibujar_portada(pdf, portada, lector.carpeta)
     dibujar_indice(pdf, lector.indice, paginas)
     forzar = False
     hay_enlaces = any(b["t"] == "enlace" for b in lector.bloques)

@@ -112,6 +112,9 @@ p.nota { text-align: center; font-style: italic; margin: 0 0 1em; }
 p.marca { text-align: center; margin: 1.4em 0 0.6em; letter-spacing: 0.08em; page-break-after: avoid; }
 p.colofon { text-align: center; margin: 2em 0; }
 .portada { text-align: center; margin-top: 22%; }
+.portada-imagen { margin-top: 0; }
+.portada-img { display: block; margin: 0 auto; max-width: 100%; max-height: 98vh; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .portada .antetitulo, .portada .pie { letter-spacing: 0.2em; font-size: 0.75em; text-transform: uppercase; }
 .portada h1 { font-size: 2.2em; margin: 0.8em 0 0.4em; line-height: 1.15; }
 .portada .titulo-por, .portada .por { font-style: italic; font-size: 0.9em; }
@@ -139,7 +142,10 @@ export function crearEpub(resultado, { nombre, url, qrPng = null, urlChillka = '
   const titulo = props.titulo || 'Libro';
   const tituloHtml = esc(titulo).replace(/\s+por\s+/, '<br/><span class="por">por</span> ');
 
-  const portada = `<section class="portada">
+  const img = resultado.portadaImg;
+  const portada = img ? `<section class="portada portada-imagen"><h1 class="solo-lectores">${esc(titulo)}</h1>
+<img class="portada-img" src="${img.archivo}" alt="${esc('Portada de «' + titulo + '»')}"/>
+</section>` : `<section class="portada">
 <p class="antetitulo">${esc(props.antetitulo || '')}</p>
 <h1 class="titulo">${tituloHtml}</h1>
 <p class="subtitulo">${esc(props.subtitulo || '')}</p>
@@ -187,11 +193,13 @@ ${capitulos.map((c) => `<li><a href="${c.archivo}">${esc(c.numero ? `${c.numero}
 <dc:title>${esc(titulo)}</dc:title>
 <dc:language>${idioma}</dc:language>
 ${props.autor ? `<dc:creator>${esc(props.autor)}</dc:creator>\n` : ''}${props.descripcion ? `<dc:description>${esc(props.descripcion)}</dc:description>\n` : ''}<meta property="dcterms:modified">${modificado}</meta>
+${img ? '<meta name="cover" content="portada-img"/>\n' : ''}
 </metadata>
 <manifest>
 <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
 <item id="estilo" href="estilo.css" media-type="text/css"/>
 <item id="portada" href="portada.xhtml" media-type="application/xhtml+xml"/>
+${img ? `<item id="portada-img" href="${img.archivo}" media-type="${img.tipo}" properties="cover-image"/>\n` : ''}
 ${capitulos.map((c) => `<item id="${c.id}" href="${c.archivo}" media-type="application/xhtml+xml"/>`).join('\n')}
 <item id="descargas" href="descargas.xhtml" media-type="application/xhtml+xml"/>
 ${qrPng ? '<item id="qr" href="qr.png" media-type="image/png"/>\n' : ''}
@@ -217,6 +225,7 @@ ${capitulos.map((c) => `<itemref idref="${c.id}"/>`).join('\n')}
     { nombre: 'OEBPS/portada.xhtml', datos: documento(titulo, portada, idioma) },
     ...capitulos.map((c) => ({ nombre: `OEBPS/${c.archivo}`, datos: documento(c.nombre.replace(/\*+/g, ''), c.html, idioma) })),
     { nombre: 'OEBPS/descargas.xhtml', datos: documento('Descargas', paginaDescargas, idioma) },
+    ...(img ? [{ nombre: `OEBPS/${img.archivo}`, datos: img.datos, comprimir: false }] : []),
     ...(qrPng ? [{ nombre: 'OEBPS/qr.png', datos: qrPng, comprimir: false }] : []),
   ];
   return zip(entradas);

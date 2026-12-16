@@ -99,11 +99,18 @@ body {
 .generado { margin: 0; font-size: 0.85em; font-style: italic; }
 hr.salto { display: none; }
 
+/* Portada con imagen (propiedad «portada»): la imagen ya trae título y marco */
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.portada-imagen { margin: 0; }
+.portada-img { display: block; width: 100%; height: auto; }
+
 /* ------------------------------------------------------------------ */
 /* Sin JS o vista previa de impresión: una columna con desplazamiento */
 
 html:not(.visor) #texto { max-width: 34em; margin: 0 auto; padding: 2em 1.2em 4em; }
 html:not(.visor) .portada { min-height: 88vh; min-height: 88svh; display: flex; align-items: center; justify-content: center; }
+html:not(.visor) .portada-imagen { min-height: 0; display: block; }
+html:not(.visor) .portada-imagen .portada-img { width: min(30em, 100%); margin: 0 auto; }
 html:not(.visor) .portada .marco { width: min(30em, 100%); }
 html:not(.visor) .capitulo { margin-top: 3.5em; }
 
@@ -171,6 +178,9 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 .pagina-portada { grid-template-rows: 0 1fr 0; padding: 7%; }
 .pagina-portada .cuerpo { display: flex; }
 .pagina-portada .portada { flex: 1; display: flex; }
+.pagina-portada:has(.portada-imagen) { padding: 0; }
+.pagina-portada .portada-imagen { flex: 1; min-height: 0; }
+.pagina-portada .portada-img { width: 100%; height: 100%; object-fit: cover; }
 .pagina-portada .marco { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.5em 1em; font-size: 1.05em; }
 
 /* Barra de navegación */
@@ -311,6 +321,8 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
   /* Portada: una hoja completa, el marco centrado */
   .portada { height: 166mm; display: flex; align-items: stretch; break-after: page; }
   .portada .marco { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 8mm; }
+  .portada-imagen { display: block; }
+  .portada-img { width: 100%; height: 166mm; object-fit: contain; }
   .titulo { font-size: 34pt; }
 
   /* Índice: solo capítulos (los números de página del visor no valen en papel) */
