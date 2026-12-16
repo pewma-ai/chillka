@@ -4,6 +4,7 @@ antetitulo: Libro de ejemplo
 subtitulo: Poesía, diálogo y prosa
 autor: Nombre de la autora o el autor
 pie: Ciudad · 2026
+# portada: content/portada.jpg   # imagen de portada (reemplaza la de texto); ver la guía «Portada con imagen»
 idioma: es
 url: https://USUARIO.github.io/{{nombre}}/
 titular: Nombre del titular

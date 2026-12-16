@@ -23,4 +23,5 @@ Sube el repositorio a GitHub y activa Pages sobre la carpeta `/docs` de `main`. 
 ## Más
 
 - Cómo escribir el manuscrito: [guía de chillka](https://github.com/pewma-ai/chillka/blob/main/docs/escribir-el-manuscrito.md).
+- Portada con imagen propia: [guía de chillka](https://github.com/pewma-ai/chillka/blob/main/docs/escribir-el-manuscrito.md#portada-con-imagen).
 - Hook de pre-commit opcional que regenera `docs/` solo: `git config core.hooksPath .githooks`.

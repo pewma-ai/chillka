@@ -20,6 +20,36 @@ Van al inicio del archivo, entre dos líneas `---`. Es un subconjunto de YAML: `
 
 Los nombres de las listas deben coincidir con el título del capítulo, sin importar mayúsculas. Si un nombre no coincide con ningún capítulo, `chillka build` lo avisa.
 
+## Portada con imagen
+
+Por defecto la portada se compone con texto (`titulo`, `antetitulo`, `subtitulo`, `autor`, `pie`). Para usar una imagen propia (un diseño, un grabado, una foto):
+
+1. **Prepara la imagen.** Debe traer el título y los adornos que quieras, porque **reemplaza** la portada de texto. Formato `.jpg`, `.png` o `.webp`, proporción 2:3 (por ejemplo 1400×2100 px). Una imagen de varios megabytes hace lento el libro web y engorda el EPUB y el PDF; apunta a menos de 1 MB. En macOS se reduce y comprime con:
+
+   ```bash
+   sips -Z 1500 -s format jpeg -s formatOptions 80 original.jpeg --out content/portada.jpg
+   ```
+
+2. **Guárdala en el repositorio del libro**, por ejemplo en `content/portada.jpg`.
+3. **Indícala en el front matter** de `content/libro.md`:
+
+   ```yaml
+   portada: content/portada.jpg
+   portada_fondo: "#d1af7f"   # opcional: color del borde de la imagen
+   ```
+
+4. **Compila** con `chillka build` y revisa el libro web (en laptop y en celular), el PDF y el EPUB.
+
+Cómo se ve en cada salida:
+
+| Salida | Resultado |
+| --- | --- |
+| Libro web | Hoja de portada con la imagen completa, sin recortar. Si la pantalla no tiene la proporción de la imagen (celulares), sobran franjas arriba y abajo: `portada_fondo` las pinta del color del borde para que se disimulen. También se usa como imagen al compartir el enlace (`og:image`). |
+| PDF | Primera página completa: la imagen a todo el alto, centrada; los costados se rellenan con el color de su borde. |
+| EPUB | Es la cubierta del libro (la que muestran Kindle y los lectores en la biblioteca) y la primera página. |
+
+El título del libro (`titulo`) sigue siendo el que aparece en la pestaña, el índice y el EPUB: conviene que coincida con el que dice la imagen. Para volver a la portada de texto basta quitar la línea `portada`.
+
 ## Estructura
 
 | Marca en Markdown | Resultado |

@@ -30,7 +30,7 @@ Para ver el resultado en un libro completo: 1000 versos por Roberto ([repo](http
 
 | Guía | Para qué |
 | --- | --- |
-| [Escribir el manuscrito](docs/escribir-el-manuscrito.md) | Marcas de Markdown (capítulos, estrofas, diálogos, prosa) y propiedades del libro. |
+| [Escribir el manuscrito](docs/escribir-el-manuscrito.md) | Marcas de Markdown (capítulos, estrofas, diálogos, prosa), propiedades del libro y [portada con imagen](docs/escribir-el-manuscrito.md#portada-con-imagen). |
 | [Publicar en GitHub Pages](docs/publicar-en-github-pages.md) | Paso a paso para dejar el libro en línea, con el QR incluido. |
 | [Configuración y temas](docs/configuracion-y-temas.md) | `chillka.yml`, temas visuales propios. |
 | [Varios libros en un repositorio](docs/varios-libros-en-un-repositorio.md) | Cómo reunir más de un libro bajo una misma dirección de Pages. |
